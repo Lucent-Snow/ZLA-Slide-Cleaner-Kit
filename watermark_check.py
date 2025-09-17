@@ -21,8 +21,12 @@ def generate_watermark_exclusion_list(
         print(f"错误：无法读取水印模板 '{watermark_path}'，{e}")
         return
 
+    import re
+    def natural_sort_key(s):
+        return [int(text) if text.isdigit() else text.lower() for text in re.split(r'(\d+)', s)]
     try:
-        all_files = sorted([f for f in os.listdir(image_folder) if f.lower().endswith(('.png', '.jpg', '.jpeg'))])
+        all_files = [f for f in os.listdir(image_folder) if f.lower().endswith(('.png', '.jpg', '.jpeg'))]
+        all_files.sort(key=natural_sort_key)
     except FileNotFoundError:
         print(f"错误：找不到文件夹 '{image_folder}'")
         return
