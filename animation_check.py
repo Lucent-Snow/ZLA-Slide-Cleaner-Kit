@@ -16,10 +16,14 @@ def generate_animation_exclusion_list(
         watermark_excluded_set = set()
         print("未找到水印排除列表，将分析所有图片。")
 
+    import re
+    def natural_sort_key(s):
+        return [int(text) if text.isdigit() else text.lower() for text in re.split(r'(\d+)', s)]
     try:
-        all_files = sorted([f for f in os.listdir(image_folder) if f.lower().endswith(('.png', '.jpg', '.jpeg'))])
+        all_files = [f for f in os.listdir(image_folder) if f.lower().endswith(('.png', '.jpg', '.jpeg'))]
+        all_files.sort(key=natural_sort_key)
     except FileNotFoundError:
-        print(f"错误：找不到文件夹 '{image_folder}'")
+        print(f"错误：找不到图片文件夹 '{image_folder}'")
         return
         
     # 只分析那些通过了水印检测的图片
@@ -54,5 +58,5 @@ def generate_animation_exclusion_list(
 
 # --- 使用配置 ---
 image_folder = "Path\\to\\your\\images"
-at = 10   # 设置阈值, 越大越严格
+at = 15   # 设置阈值, 越大越严格
 generate_animation_exclusion_list(image_folder, threshold=at)
